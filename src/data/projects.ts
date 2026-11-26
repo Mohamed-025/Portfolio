@@ -18,9 +18,11 @@ export type Project = {
   thumbnailAlt: string;
   thumbnailCaption?: string;
   thumbnailNote?: string;
-  gallery?: { src: string; alt: string; caption?: string }[];
+  gallery?: { src: string; alt: string; caption?: string; narrow?: boolean }[];
   github: string;
   demo: string;
+  /** Set true while the project has no live link yet. Shows a "coming soon" label. When the link is ready, fill `demo` and remove this line. */
+  demoSoon?: boolean;
   features: { label: string; items: string[] }[];
   status: ProjectStatus;
   statusNote?: string;
@@ -140,6 +142,58 @@ export const projects: Project[] = [
     statusNote: "Signals are experimental and not validated for real trading.",
     featured: true,
     note: "The source code is private and the tool runs locally, so this page shows screenshots of the simulation instead of a live link. All values shown are synthetic demo data.",
+  },
+  {
+    slug: "my-direction-planner-platform",
+    title: "My Direction - Planner Platform",
+    category: "Web Development",
+    categoryDetail: "Fullstack Development / Productivity",
+    summary:
+      "A planning platform built around the My Direction 2027 planner: an interactive digital planner, a goals dashboard, and a focus office with XP and levels. The dashboard design is shown here as a design preview; the live link is coming soon.",
+    description:
+      "My Direction is a yearly planner product with a companion website. The site turns the printed planner into a digital one: goals, weekly pages and challenge tracking that you fill in, plus a dashboard that reads what you saved and shows it back to you, such as completion days, current streak, goal-tree progress and a read-only view of your yearly, quarterly, monthly and weekly goals.\n\nThe images on this page are a design preview of the new dark and gold dashboard, including a level and XP strip and a daily focus ring. They are mockups built on the real dashboard page, and every number in them is placeholder data. The project is still in development and is not live yet. The live link will be added here as soon as it is published.\n\nThe source code is in a private repository, so this page describes the project without publishing its code or any user data.",
+    technologies: ["Next.js", "React", "Tailwind CSS", "PostgreSQL", "Neon"],
+    thumbnail: "/projects/planner-dashboard-desktop.svg",
+    thumbnailAlt: "My Direction planner dashboard design preview in dark and gold, showing a level and XP strip, daily focus ring, KPI cards, goals overview and activity chart (placeholder data)",
+    thumbnailCaption: "Dashboard design preview, desktop - placeholder data. Select the image to view it full size.",
+    thumbnailNote: "Design preview",
+    gallery: [
+      {
+        src: "/projects/planner-dashboard-phone.svg",
+        alt: "My Direction planner dashboard design preview on a phone, with top bar and bottom tab navigation (placeholder data)",
+        caption: "The same dashboard design on a phone - design preview, placeholder data.",
+        narrow: true,
+      },
+    ],
+    github: "",
+    demo: "",
+    demoSoon: true,
+    features: [
+      {
+        label: "What it does",
+        items: [
+          "Interactive digital planner with goals, weekly pages and challenge tracking",
+          "Dashboard with completion days, current streak and goal-tree progress",
+          "Read-only overview of yearly, quarterly, monthly and weekly goals",
+          "Printable planner editions in several languages",
+          "Focus office for studying and working alongside others (in development)",
+          "Level and XP strip based on focus-session time (design preview)",
+        ],
+      },
+      {
+        label: "How it's built",
+        items: [
+          "Next.js and React front end styled with Tailwind CSS",
+          "PostgreSQL database on Neon",
+          "Per-account data isolation and owner-only admin area",
+          "Components split by page section so the code is easy to read and extend",
+        ],
+      },
+    ],
+    status: "In progress",
+    statusNote: "Not live yet.",
+    featured: true,
+    note: "The source code is private and the site is not published yet, so this page shows design-preview images with placeholder data. The live link will be added once it is live.",
   },
   {
     slug: "call-center-performance-dashboard",
