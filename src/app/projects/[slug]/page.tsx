@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </a>
           {p.thumbnailCaption ? <p className="mt-2 text-sm text-muted">{p.thumbnailCaption}</p> : null}
           {p.gallery?.map((g) => (
-            <figure key={g.src} className="mt-6">
+            <figure key={g.src} className={g.narrow ? "mx-auto mt-6 max-w-sm" : "mt-6"}>
               <a href={asset(g.src)} target="_blank" rel="noopener noreferrer" className="block" aria-label="Open the full-size image">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={asset(g.src)} alt={g.alt} width={1120} height={1068} className="card w-full object-cover" />
