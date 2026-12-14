@@ -53,7 +53,7 @@ export const projects: Project[] = [
       },
     ],
     github: "",
-    demo: "https://learnora-zhj6.onrender.com/",
+    demo: "https://learnora-c.onrender.com/",
     features: [
       {
         label: "What students get",
